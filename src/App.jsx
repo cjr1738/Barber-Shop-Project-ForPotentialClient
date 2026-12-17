@@ -1,16 +1,31 @@
-import './App.css'
+import "./App.css";
+import studio from "./assets/studio.jpg";
+import logo from "./assets/kuttingtrim.png";
 
 function App() {
   return (
-    // This section contains the shop introduction header****
-    <main>
-     <header className="shop-intro">
-      <h1 className="shop-name">Kutting Trim</h1>
-      <p className="shop-since">Since 2011</p>
-      <a className="booking-link" href="https://kuttingtrim.square.site">Book an Appointment</a>
-     </header>
-    </main>
-  )
+    <>
+      <header className="navbar">
+        <a href="#home">
+          <img src={logo} alt="Kuttingtrim home" />
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#visit">Visit</a>
+        </nav>
+
+        <a className="nav-booking" href="https://kuttingtrim.square.site">
+          Book Now <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main id="home">
+        <img src={studio} alt="" />
+      </main>
+    </>
+  );
 }
 
-export default App
+export default App;
