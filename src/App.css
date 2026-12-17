@@ -1,0 +1,59 @@
+.shop-intro {
+  padding: 4rem 1rem;
+  background-color: #352816;
+  background-image: radial-gradient(ellipse at top, #ecdbc1, transparent 75%);
+  border-bottom: 1px solid #9a704b;
+  text-align: center;
+}
+
+.shop-name {
+  margin: 0;
+  color: #5b232b;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 200;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.shop-since {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  color: #6b442a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.shop-since::before,
+.shop-since::after {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.booking-link {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #b58b62;
+  border-radius: 4px;
+  background-color: #5b232b;
+  color: #fff3df;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.booking-link:hover {
+  background-color: #74303b;
+}
+
+.booking-link:focus-visible {
+  outline: 2px solid #fff3df;
+  outline-offset: -4px;
+}
