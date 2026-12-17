@@ -1,8 +1,11 @@
+import { useState } from "react";
 import "./App.css";
 import studio from "./assets/studio.jpg";
 import logo from "./assets/kuttingtrim.png";
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <>
       <header className="navbar">
