@@ -294,3 +294,38 @@
     transform: none;
   }
 } 
+
+/* Mobile hero layout */
+@media (max-width: 768px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .hero-image {
+    position: static;
+    height: auto;
+    mask-image: linear-gradient(
+    to bottom,
+    black 75%,
+    transparent 100%
+    );
+  }
+
+  .hero::before {
+    content: none;
+  }
+
+  .hero-content {
+    padding: 1.5rem 5% 2rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 12vw, 4rem);
+  }
+
+  .hero-booking {
+    width: 100%;
+  }
+}
