@@ -1,29 +1,41 @@
+/* Sets the colors and fonts used across the site */
 :root {
-  --background: #101010;
-  --text: #f5f3ef;
+  --background: #0e0d0d;
+  --text: #f7efe3;
+  --secondary: #dfcdc4;
+  --service-time: #e3b4c3;
+  --service-price: #fff1dd;
+  --rose: #ffc2d5;
+  --rule: #4a403e;
+  --divider: #402c33;
   --accent: #ff2daa;
 
-  font-family: Arial, Helvetica, sans-serif;
+  --display: var(--font-display), Georgia, serif;
+  font-family: var(--font-body), Arial, sans-serif;
   color: var(--text);
   background-color: var(--background);
 }
 
+/* Counts borders and inside spacing as part of each box's size */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Removes the extra space around the edges of the page */
 body {
   margin: 0;
 }
 
+/* Keeps images from stretching or spilling off the page */
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
+/* Outlines the link you reach with the Tab key */
 a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;

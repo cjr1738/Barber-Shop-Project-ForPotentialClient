@@ -1,0 +1,120 @@
+/* Keeps the round accessibility button in the lower left, clear of phone edges */
+#accessibility-toggle {
+  position: fixed;
+  left: calc(clamp(12px, 1.5vw, 24px) + env(safe-area-inset-left));
+  bottom: calc(clamp(12px, 1.5vw, 24px) + env(safe-area-inset-bottom));
+  z-index: 1001;
+
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--rose);
+  border-radius: 50%;
+  background: #171214;
+  color: var(--rose);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+
+/* Brightens the little person when you hover over the button */
+#accessibility-toggle:hover {
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Outlines the button when you reach it with the Tab key */
+#accessibility-toggle:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* Fills the button with pink when accessibility mode is on */
+#accessibility-toggle[aria-pressed="true"] {
+  color: black;
+  background: var(--accent);
+  border-color: white;
+}
+
+/* Adds a check mark so you can tell it's on without relying on color */
+#accessibility-toggle[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: black;
+  color: white;
+  font: bold 13px/16px var(--font-body), sans-serif;
+}
+
+/* Leaves room above the button when you Tab to a link or control */
+html {
+  scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* Leaves room to scroll the last service past the button on phones */
+@media (max-width: 768px) {
+  /* Adds a little space at the end of the page */
+  body {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Makes the text larger and increases contrast while the button is on */
+:root:has(#accessibility-toggle[aria-pressed="true"]) {
+  font-size: 112.5%;
+  --background: #000;
+  --text: #fff;
+  --secondary: #f5f5f5;
+  --rose: #ffdaeb;
+  --service-time: var(--rose);
+  --service-price: var(--text);
+  --accent: #ff86c9;
+  --rule: #aaa;
+  --divider: #888;
+
+  /* Stops animations and smooth scrolling across the page */
+  &,
+  & *,
+  & *::before,
+  & *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+
+  /* Keeps the booking buttons and arrows still when you hover */
+  .hero-booking,
+  .nav-booking span,
+  #services a span {
+    transform: none;
+  }
+
+  /* Keeps the top bar solid so the photo can't show through */
+  .navbar {
+    background-color: var(--background);
+  }
+
+  /* Brightens the text under the main headline */
+  .hero-tagline {
+    color: var(--text);
+  }
+
+  /* Underlines links so they're easy to spot */
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Shows a bright outline around the link or button you Tab to */
+  :is(a, button):focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px black;
+  }
+}

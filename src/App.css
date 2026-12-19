@@ -1,5 +1,5 @@
 
-/* Navbar styles (sticky top bar with logo and navigation links) */
+/* Keeps the top bar in view as you scroll */
 .navbar {
   position: sticky;
   top: 0;
@@ -18,12 +18,13 @@
   overflow-y: auto;
 }
 
-/* Navbar logo styles, and hover neon pink effect */
+/* Sets the logo size and lets its glow fade in and out */
 .navbar img {
   width: 170px;
   transition: filter 0.3s ease;
 }
 
+/* Makes the logo glow pink when you hover or Tab to it */
 .navbar a:hover img,
 .navbar a:focus-visible img {
   filter:
@@ -32,14 +33,14 @@
     drop-shadow(0 0 15px var(--accent));
 }
 
-/* Navbar nav styles (Services-Visit links) */
+/* Leaves equal gaps between the menu links */
 .navbar nav {
   display: flex;
   align-items: center;
   gap: 3rem;
 }
 
-/* Navbar link styles (Services-Visit links) */
+/* Sets the menu text size and color and removes underlines */
 .navbar nav a {
   color: var(--text);
   text-decoration: none;
@@ -48,12 +49,12 @@
   transition: color 0.3s ease;
 }
 
-/* Navbar link hover styles */
+/* Turns a menu link pink when you hover over it */
 .navbar nav a:hover {
   color: var(--accent);
 }
 
-/* Booking link styles */
+/* Draws a thin border around Book Now and lines up its arrow */
 .nav-booking {
   display: inline-flex;
   align-items: center;
@@ -74,7 +75,7 @@
     box-shadow 0.25s ease;
 }
 
-/* Booking link hover pink and focus-visible styles */
+/* Makes Book Now glow pink when you hover or Tab to it */
 .nav-booking:hover,
 .nav-booking:focus-visible {
   border-color: var(--accent);
@@ -82,18 +83,20 @@
   box-shadow: 0 0 12px rgba(255, 45, 170, 0.3);
 }
 
-/* Animates the arrow in the booking link on hover and focus-visible */
+/* Lets the Book Now arrow move smoothly */
 .nav-booking span {
   transition: transform 0.25s ease;
 }
 
+/* Moves the arrow up and right when you hover or Tab to Book Now */
 .nav-booking:hover span,
 .nav-booking:focus-visible span {
   transform: translate(3px, -3px);
 }
 
-/* Reduces motion for people who prefer reduced motion (when they have it turned on in their accessibility settings)*/
+/* Respects the device's Reduce Motion setting in the top bar */
 @media (prefers-reduced-motion: reduce) {
+  /* Makes the colors and logo glow change instantly */
   .navbar img,
   .navbar nav a,
   .nav-booking,
@@ -101,24 +104,34 @@
     transition: none;
   }
 
+  /* Keeps the Book Now arrow still */
   .nav-booking:hover span,
   .nav-booking:focus-visible span {
     transform: none;
   }
 }
 
-/* Menu toggle button for mobile */
+/* Hides the mobile menu button on wide screens */
 .menu-toggle {
   display: none;
 }
 
-/* Mobile style stuff */
+/* Leaves room for larger text on narrow tablets */
+@media (min-width: 769px) and (max-width: 920px) {
+  /* Brings the menu links closer so Book Now stays on the same line */
+  .navbar nav {
+    gap: 1.75rem;
+  }
+}
+
+/* Adjusts the top bar for smaller screens */
 @media (max-width: 768px) {
+  /* Shrinks the logo to leave room for the buttons */
   .navbar img {
     width: 120px;
   }
 
-  /* Menu toggle button styles for mobile */
+  /* Shows the menu button and makes it easy to tap */
   .menu-toggle {
     display: flex;
     align-items: center;
@@ -133,19 +146,19 @@
     cursor: pointer;
   }
 
-  /* Menu toggle button focus-visible styles for mobile */
+  /* Outlines the menu button when you Tab to it */
   .menu-toggle:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 4px;
   }
 
-  /* Navbar booking link styles for mobile */
+  /* Makes Book Now smaller so it fits in the top bar */
   .nav-booking {
     padding: 0.75rem;
     font-size: 0.875rem;
   }
 
-  /* Navbar nav styles for mobile */
+  /* Hides the menu until opened and stacks its links vertically */
   .navbar nav {
     display: none;
     flex-direction: column;
@@ -155,17 +168,18 @@
     padding: 1.5rem 0;
   }
  
-  /* Navbar nav link styles for mobile */
+  /* Gives each menu link more room to tap */
   .navbar nav a {
     padding: 0.75rem;
   }
 
+  /* Shows the links when you open the mobile menu */
   .menu-toggle[aria-expanded="true"] + nav {
     display: flex;
   }
 }
 
-/* Hero section */
+/* Gives the main photo plenty of room and centers the text vertically */
 .hero {
   position: relative;
   display: flex;
@@ -176,7 +190,7 @@
   isolation: isolate;
 }
 
-/* Hero section background image */
+/* Fills the space behind the headline with the studio photo */
 .hero-image {
   position: absolute;
   inset: 0;
@@ -187,27 +201,26 @@
   z-index: -2;
 }
 
-/* Dark overlay for text readability */
+/* Darkens the photo behind the text so it's easier to read */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.75),
-    rgba(0, 0, 0, 0.35),
-    transparent
-  );
+  /* Blends the bottom of the photo into the services section */
+  background:
+    linear-gradient(to bottom, transparent 60%, rgb(14 13 13 / 18%) 73%,
+      rgb(14 13 13 / 78%) 92%, var(--background) 100%),
+    linear-gradient(to right, rgb(0 0 0 / 75%), rgb(0 0 0 / 35%), transparent);
   z-index: -1;
 }
 
-/* Hero text container */
+/* Limits how far the text stretches across the photo */
 .hero-content {
   position: relative;
   max-width: 48rem;
 }
 
-/* Hero location */
+/* Shows Virginia Beach, VA in widely spaced capital letters */
 .hero-location {
   display: flex;
   align-items: center;
@@ -220,7 +233,7 @@
   text-transform: uppercase;
 }
 
-/* Fancy neon pink line - to the right of VB, VA */
+/* Draws the neon pink line to the right of Virginia Beach, VA */
 .hero-location::after {
   content: "";
   width: 70px;
@@ -228,32 +241,33 @@
   background-color: var(--accent);
 }
 
-/* Hero main heading - Premium Kuts */
+/* Makes Premium Kuts bold and sizes it to fit the screen */
 .hero-content h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--display);
   font-size: clamp(3rem, 6.5vw, 6.5rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  line-height: 1.09;
+  letter-spacing: -0.035em;
 }
 
-/* Establishment year - Since 2005 */
+/* Shows "since 2005" in soft pink italics */
 .hero-content h1 em {
-  font-weight: 400;
+  color: var(--rose);
+  font-weight: 500;
   font-style: italic;
 }
 
-/* Hero tagline - below the main heading */
+/* Adds space around the "Good Music" line below the headline */
 .hero-tagline {
   margin: 1.5rem 0 2rem;
   font-size: clamp(1rem, 1.8vw, 1.5rem);
   font-weight: 400;
   line-height: 1.5;
-  color: var(--text);
+  color: #e8ddd5;
 }
 
-/* Main hero booking button */
+/* Makes Book with Damonte a large pink button */
 .hero-booking {
   display: inline-flex;
   align-items: center;
@@ -275,7 +289,7 @@
     transform 0.25s ease;
 }
 
-/* Hero booking button hover and focus-visible states */
+/* Lifts the button and adds a glow when you hover or Tab to it */
 .hero-booking:hover,
 .hero-booking:focus-visible {
   background-color: #ff60bf;
@@ -283,50 +297,72 @@
   transform: translateY(-3px);
 }
 
-/* For people who want the option of reduced motion (hah)*/
+/* Respects the device's Reduce Motion setting for the main button */
 @media (prefers-reduced-motion: reduce) {
+  /* Makes the button change color instantly */
   .hero-booking {
     transition: none;
   }
 
+  /* Keeps the button from moving up */
   .hero-booking:hover,
   .hero-booking:focus-visible {
     transform: none;
   }
 } 
 
-/* Mobile hero layout */
+/* Adjusts the main photo and text for smaller screens */
 @media (max-width: 768px) {
+  /* Keeps the first service clear of the button when the page opens */
   .hero {
-    display: block;
-    min-height: 0;
+    flex-direction: column;
+    min-height: calc(100svh - 6.5rem);
     padding: 0;
   }
 
-/* Mobile hero image adjustments */
+  /* Shows the full photo and fades its bottom edge into the page */
   .hero-image {
     position: static;
     height: auto;
-    mask-image: linear-gradient(
-    to bottom,
-    black 75%,
-    transparent 100%
-    );
+    mask-image: linear-gradient(to bottom, black 60%, rgb(0 0 0 / 87%) 73%,
+      rgb(0 0 0 / 25%) 93%, transparent 100%);
   }
 
+  /* Removes the dark layer now that the text sits below the photo */
   .hero::before {
     content: none;
   }
 
+  /* Leaves space below the text for the accessibility button */
   .hero-content {
-    padding: 1.5rem 5% 2rem;
+    width: 100%;
+    margin-block: auto;
+    padding: 1.5rem 5% calc(64px + env(safe-area-inset-bottom));
   }
 
+  /* Shortens the pink line when the city name needs more space */
+  .hero-location::after {
+    flex: 1;
+    max-width: 70px;
+  }
+
+  /* Fits the headline to the width of the screen */
   .hero-content h1 {
-    font-size: clamp(2rem, 12vw, 4rem);
+    font-size: clamp(2rem, 11.75vw, 4rem);
   }
 
+  /* Makes Book with Damonte fill the available width */
   .hero-booking {
     width: 100%;
+  }
+}
+
+/* Keeps the two buttons apart on short phone screens */
+@media (max-width: 768px) and (max-height: 730px) {
+  /* Leaves space for the round button to the left of Book with Damonte */
+  .hero-booking {
+    margin-left: 56px;
+    width: calc(100% - 56px);
+    padding-inline: 0.5rem;
   }
 }
