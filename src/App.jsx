@@ -1,4 +1,7 @@
+"use client";
+
 import { useState, useRef } from "react";
+import Image from "next/image";
 import "./App.css";
 import studio from "./assets/studio.jpg";
 import logo from "./assets/kuttingtrim.png";
@@ -20,7 +23,12 @@ function App() {
     <>
       <header className="navbar" onKeyDown={handleKeyDown}>
         <a href="#home">
-          <img src={logo} alt="Kuttingtrim home" />
+          <Image
+            src={logo}
+            alt="Kuttingtrim home"
+            sizes="(max-width: 768px) 120px, 170px"
+            loading="eager"
+          />
         </a>
         {/* Hamburger menu button for mobile */}
         <button
@@ -56,12 +64,19 @@ function App() {
           Book Now <span aria-hidden="true">↗</span>
         </a>
       </header>
-      
+
       {/* Hero section, showing off the studio and the booking info/link */}
-      
+
       <main id="home">
         <section className="hero">
-          <img className="hero-image" src={studio} alt="" />
+          <Image
+            className="hero-image"
+            src={studio}
+            alt=""
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+          />
 
           <div className="hero-content">
             <p className="hero-location">Virginia Beach, VA</p>

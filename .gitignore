@@ -11,6 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+# Next.js
+.next/
+out/
+
+# Environment variables
+.env*
+!.env.example
 
 # Editor directories and files
 .vscode/*
