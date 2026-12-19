@@ -11,21 +11,11 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
+      reactRefresh.configs.next,
     ],
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-
-{
-  files: ['src/app/layout.jsx'],
-  rules: {
-    'react-refresh/only-export-components': [
-      'error',
-      { allowExportNames: ['metadata'] },
-    ],
-  },
-},
 ])
