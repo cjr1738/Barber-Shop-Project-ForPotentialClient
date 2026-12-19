@@ -1,0 +1,177 @@
+/* Draws a line above the first service category */
+.accordion {
+  border-top: 1px solid var(--rule);
+}
+
+/* Draws a line below each category */
+.item {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Removes extra space around each category title */
+.heading {
+  margin: 0;
+}
+
+/* Folds the service list down to zero height when closed */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+/* Expands the list to fit every service when open */
+.item[data-open="true"] .collapse {
+  grid-template-rows: 1fr;
+}
+
+/* Keeps the services inside the list as it folds shut */
+.panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Makes the whole title row easy to tap, with the sign on the right */
+.trigger {
+  --title-glow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 1.35rem 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: 500 clamp(1.45rem, 2.4vw, 2rem) / 1.25 var(--display);
+  letter-spacing: -0.015em;
+  scroll-margin-top: 7rem;
+}
+
+/* Outlines the category button when you Tab to it */
+.trigger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Keeps an open category title white when you leave it alone */
+.trigger[aria-expanded="true"] {
+  color: white;
+}
+
+/* Keeps the glow from sticking after a tap on a phone */
+@media (hover: hover) {
+  /* Lights up the title while the pointer is over it */
+  .trigger:hover {
+    color: var(--rose);
+    text-shadow: var(--title-glow);
+  }
+}
+
+/* Lights up the title as soon as you press it */
+.trigger:active {
+  color: var(--rose);
+  text-shadow: var(--title-glow);
+}
+
+/* Centers the pink plus or minus sign in its square */
+.indicator {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.75rem;
+  height: 1.75rem;
+  color: var(--accent);
+}
+
+/* Draws two short lines in the same spot */
+.indicator::before,
+.indicator::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1.15rem;
+  border-top: 2px solid;
+}
+
+/* Turns one line upright to make a plus sign */
+.indicator::after {
+  transform: rotate(90deg);
+}
+
+/* Lays both lines flat to make a minus sign when open */
+.item[data-open="true"] .indicator::after {
+  transform: rotate(0);
+}
+
+/* Animates the list only when Reduce Motion is off */
+@media (prefers-reduced-motion: no-preference) {
+  /* Sets how long the list takes to open and close */
+  .item {
+    --panel-time: 620ms;
+    /* Plays the opening motion backward when closing */
+    --glide: cubic-bezier(0.78, 0, 0.68, 1);
+  }
+
+  /* Helps the list slow down as it finishes opening */
+  .item[data-open="true"] {
+    --glide: cubic-bezier(0.32, 0, 0.22, 1);
+  }
+
+  /* Gives lists with six or more services extra time to open and close */
+  .item:has(li:nth-child(6)) {
+    --panel-time: 800ms;
+  }
+
+  /* Softens the glow on hover and lets it fade after a tap */
+  .trigger:not(:active) {
+    transition: color 240ms ease, text-shadow 240ms ease;
+  }
+
+  /* Smoothly turns the plus into a minus and back */
+  .indicator::after {
+    transition: transform 420ms var(--glide);
+  }
+
+  /* Makes the list slide open and closed at the same pace */
+  .collapse {
+    transition: grid-template-rows var(--panel-time) var(--glide);
+  }
+
+  /* Fades the rows out as they slide down, with the first row fading last */
+  .panel li {
+    --reveal: 0ms;
+    --fade-time: 420ms;
+    --slide-time: 520ms;
+    --hide-by: calc(var(--panel-time) - var(--reveal));
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity var(--fade-time) ease-in calc(var(--hide-by) - var(--fade-time)),
+      transform var(--slide-time) var(--glide) max(0ms, var(--hide-by) - var(--slide-time));
+  }
+
+  /* Slides each service up slightly as it fades in */
+  .item[data-open="true"] .panel li {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--fade-time) ease-out var(--reveal),
+      transform var(--slide-time) var(--glide) var(--reveal);
+  }
+
+  /* Shows the second service just after the first */
+  .panel li:nth-child(2) {
+    --reveal: 65ms;
+  }
+
+  /* Shows the third service just after the second */
+  .panel li:nth-child(3) {
+    --reveal: 130ms;
+  }
+
+  /* Shows the fourth service and the rest together */
+  .panel li:nth-child(n + 4) {
+    --reveal: 195ms;
+  }
+}

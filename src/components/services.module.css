@@ -1,0 +1,173 @@
+/* Centers the services section and leaves space around it */
+.services {
+  width: min(90%, 70rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+  scroll-margin-top: 6rem;
+}
+
+/* Puts the booking link beside the title when there's room */
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Sizes the Services & Pricing title to fit the screen */
+.heading h2 {
+  margin: 0;
+  font: 650 clamp(2rem, 4.5vw, 4rem) / 1.15 var(--display);
+  letter-spacing: -0.03em;
+}
+
+/* Shows "& Pricing" in soft pink italics */
+.heading h2 span {
+  color: var(--rose);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Adds a pink underline and makes the booking link easy to tap */
+.heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 500;
+  text-underline-offset: 0.4em;
+  text-decoration-color: var(--accent);
+  scroll-margin-top: 7rem;
+}
+
+/* Keeps the arrow pink and turns the link pink on hover or Tab */
+.heading a span,
+.heading a:hover,
+.heading a:focus-visible {
+  color: var(--accent);
+}
+
+/* Animates the booking link only when Reduce Motion is off */
+@media (prefers-reduced-motion: no-preference) {
+  /* Lets the link change color smoothly */
+  .heading a {
+    transition: color 250ms ease;
+  }
+
+  /* Lets the booking arrow move smoothly */
+  .heading a span {
+    transition: transform 250ms ease;
+  }
+
+  /* Nudges the arrow up and right when you use the link */
+  .heading a:is(:hover, :focus-visible, :active) span {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Removes the bullet points and adds space below the list */
+.list {
+  --detail-line: color-mix(in srgb, var(--rose) 50%, var(--divider));
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+}
+
+/* Puts each price on the right with the service name beside it */
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4375rem 0.8125rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--divider);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keeps service names pink and uses the same font as the category */
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  color: var(--rose);
+  font: 600 1.4375rem / 1.3 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Draws soft pink dots from the name to its price */
+.name::after {
+  content: "";
+  flex: 1 0 3rem;
+  height: 2px;
+  transform: translateY(-3px);
+  background: radial-gradient(circle, var(--detail-line) 0.9px, transparent 1.1px)
+    left / 7px 2px repeat-x;
+}
+
+/* Keeps the prices easy to spot in warm cream */
+.price {
+  color: var(--service-price);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* Puts the time and description together below the name and price */
+.info {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+/* Keeps the time on one line in small pink capitals */
+.duration {
+  color: var(--service-time);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Adds a thin line between the time and the description */
+.info p {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--detail-line);
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* Gives long service names more room on small screens */
+@media (max-width: 37rem) {
+  /* Lets the name wrap beside the price */
+  .name {
+    display: block;
+    font-size: 1.375rem;
+  }
+
+  /* Hides the dots when space is tight */
+  .name::after {
+    content: none;
+  }
+
+  /* Brings the time closer to the line */
+  .info {
+    gap: 0.625rem;
+  }
+
+  /* Gives the description a little more room */
+  .info p {
+    padding-left: 0.625rem;
+  }
+}

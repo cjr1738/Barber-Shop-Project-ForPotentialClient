@@ -1,4 +1,22 @@
+import localFont from "next/font/local";
+import AccessibilityToggle from "../components/accessibility-toggle";
 import "../index.css";
+import "../accessibility.css";
+
+const dmSans = localFont({
+  src: "../assets/fonts/dm-sans.woff2",
+  weight: "100 1000",
+  variable: "--font-body",
+});
+
+const playfair = localFont({
+  src: [
+    { path: "../assets/fonts/playfair-display.woff2", weight: "400 900", style: "normal" },
+    { path: "../assets/fonts/playfair-display-italic.woff2", weight: "400 900", style: "italic" },
+  ],
+  variable: "--font-display",
+  adjustFontFallback: "Times New Roman",
+});
 
 export const metadata = {
   title: "Kuttingtrim | Private Barber Studio in Virginia Beach, VA",
@@ -8,8 +26,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${dmSans.variable} ${playfair.variable}`}>
+      <body>
+        <AccessibilityToggle />
+        {children}
+      </body>
     </html>
   );
 }
