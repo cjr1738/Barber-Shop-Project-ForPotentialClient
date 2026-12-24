@@ -17,7 +17,8 @@ export const products = [
   },
   {
     title: "Beard Care Products",
-    price: "12-$16",
+    price: 12,
+    maxPrice: 16,
     src: beardCare,
     alt: "L3VEL3 beard balm tin, conditioning foam pump and beard oil dropper.",
     description:

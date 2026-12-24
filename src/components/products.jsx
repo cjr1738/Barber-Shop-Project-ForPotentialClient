@@ -12,7 +12,7 @@ export default function Products() {
   return (
     <>
       <ul className={styles.products} aria-label="L3VEL3 products">
-        {products.map(({ title, price, variant, description, src, alt }, i) => (
+        {products.map(({ title, price, maxPrice, description, src, alt }, i) => (
           <li key={title}>
             <button
               type="button"
@@ -40,16 +40,13 @@ export default function Products() {
             </button>
             <div>
               <div className={styles.pricing}>
-                <div className={styles.priceRow}>
+                <div className={styles.priceRow} data-range={Boolean(maxPrice)}>
                   <h4>{title}</h4>
-                  <span className={styles.price}>${price}</span>
+                  <span className={styles.price}>
+                    ${price}
+                    {maxPrice && `-$${maxPrice}`}
+                  </span>
                 </div>
-                {variant && (
-                  <div className={styles.priceRow}>
-                    <span>{variant.name}</span>
-                    <span className={styles.price}>${variant.price}</span>
-                  </div>
-                )}
               </div>
               <p>{description}</p>
             </div>

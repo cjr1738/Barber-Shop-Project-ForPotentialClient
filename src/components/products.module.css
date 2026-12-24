@@ -15,7 +15,7 @@
   border-top: 1px solid var(--divider);
 }
 
-/* Keeps both beard prices together beside their photo */
+/* Keeps each name and price together beside the photo */
 .pricing {
   display: grid;
   gap: 0.35rem;
@@ -32,6 +32,7 @@
   color: var(--text);
   font-weight: 600;
 }
+
 
 /* Matches the color and spacing of the service prices */
 .price {
