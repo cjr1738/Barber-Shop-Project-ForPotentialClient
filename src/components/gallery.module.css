@@ -29,10 +29,15 @@
   cursor: pointer;
 }
 
-/* Shows which photo you reached with Tab */
+/* Uses the caption to show keyboard focus instead of a box */
 .grid button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
+  outline: none;
+}
+
+/* Underlines the name of the photo you Tab to */
+.grid button:focus-visible .caption {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
 }
 
 /* Fills the frame without stretching the picture */
@@ -69,9 +74,12 @@
   border: 1px solid transparent;
 }
 
-/* Shows which photo you are pointing at */
-.grid button:is(:hover, :focus-visible)::after {
-  border-color: var(--rose);
+/* Prevents a tap from leaving a pink edge */
+@media (hover: hover) {
+  /* Highlights the photo under the pointer */
+  .grid button:hover::after {
+    border-color: var(--rose);
+  }
 }
 
 /* Fades in the border when motion is allowed */

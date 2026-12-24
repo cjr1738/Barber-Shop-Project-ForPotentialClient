@@ -116,4 +116,17 @@ html {
     outline-offset: 4px;
     box-shadow: 0 0 0 4px black;
   }
+
+  /* Shows pink outlines on photos and viewer controls only in this mode */
+  :is(button[aria-haspopup="dialog"], dialog button):focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px black;
+  }
+
+  /* Keeps the outline inside the photo so the accordion won't clip it */
+  button[aria-haspopup="dialog"]:focus {
+    outline-offset: -4px;
+    box-shadow: none;
+  }
 }
