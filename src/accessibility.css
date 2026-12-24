@@ -90,8 +90,7 @@ html {
 
   /* Keeps the booking buttons and arrows still when you hover */
   .hero-booking,
-  .nav-booking span,
-  #services a span {
+  .nav-booking span {
     transform: none;
   }
 

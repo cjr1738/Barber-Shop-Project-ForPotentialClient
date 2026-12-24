@@ -18,6 +18,24 @@
   overflow-y: auto;
 }
 
+/* Keeps Instagram beside Book Now with less space on phones */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 2vw - 0.5rem, 0.875rem);
+}
+
+/* Keeps the pink camera centered in an easy-to-tap area */
+.nav-instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--rose);
+  transition: filter 0.3s ease;
+}
+
 /* Sets the logo size and lets its glow fade in and out */
 .navbar img {
   width: 170px;
@@ -26,7 +44,8 @@
 
 /* Makes the logo glow pink when you hover or Tab to it */
 .navbar a:hover img,
-.navbar a:focus-visible img {
+.navbar a:focus-visible img,
+.nav-instagram:is(:hover, :focus-visible, :active) {
   filter:
     drop-shadow(0 0 3px var(--accent))
     drop-shadow(0 0 8px var(--accent))
@@ -98,6 +117,7 @@
 @media (prefers-reduced-motion: reduce) {
   /* Makes the colors and logo glow change instantly */
   .navbar img,
+  .nav-instagram,
   .navbar nav a,
   .nav-booking,
   .nav-booking span {
@@ -128,7 +148,7 @@
 @media (max-width: 768px) {
   /* Shrinks the logo to leave room for the buttons */
   .navbar img {
-    width: 120px;
+    width: min(120px, calc(92vw - 6rem - 128px));
   }
 
   /* Shows the menu button and makes it easy to tap */
@@ -326,8 +346,13 @@
   .hero-image {
     position: static;
     height: auto;
-    mask-image: linear-gradient(to bottom, black 60%, rgb(0 0 0 / 87%) 73%,
-      rgb(0 0 0 / 25%) 93%, transparent 100%);
+    mask-image: linear-gradient(
+      to bottom,
+      black 60%,
+      rgb(0 0 0 / 87%) 73%,
+      rgb(0 0 0 / 25%) 93%,
+      transparent 100%
+    );
   }
 
   /* Removes the dark layer now that the text sits below the photo */
@@ -353,9 +378,10 @@
     font-size: clamp(2rem, 11.75vw, 4rem);
   }
 
-  /* Makes Book with Damonte fill the available width */
+  /* Gives the booking label room to fit on smaller phones */
   .hero-booking {
-    width: 100%;
+    width: 63%;
+    min-width: min(100%, 15rem);
   }
 }
 
@@ -363,6 +389,7 @@
 @media (max-width: 768px) and (max-height: 730px) {
   /* Leaves space for the round button to the left of Book with Damonte */
   .hero-booking {
+    min-width: 0;
     margin-left: 56px;
     width: calc(100% - 56px);
     padding-inline: 0.5rem;

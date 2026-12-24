@@ -1,62 +1,26 @@
 /* Lines up the photos with Services and clears the sticky menu */
 .gallery {
-  width: min(90%, 70rem);
+  width: min(90%, 58rem);
   margin-inline: auto;
   padding-block: clamp(2.5rem, 5vw, 5rem) 6rem;
   scroll-margin-top: 6rem;
 }
 
-/* Keeps the title and Instagram link together when there's room */
-.heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: clamp(1rem, 3vw, 2rem);
-}
-
-/* Matches the heading above the service menu */
-.heading h2 {
-  margin: 0;
-  font: 650 clamp(2rem, 4.5vw, 4rem) / 1.15 var(--display);
-  letter-spacing: -0.03em;
-}
-
-/* Highlights Work in soft pink */
-.heading em {
-  color: var(--rose);
-  font-weight: 500;
-}
-
-/* Makes the Instagram link easy to tap */
-.heading a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  color: inherit;
-  font-weight: 500;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 0.4em;
-}
-
-/* Adds the same pink accent as the booking link */
-.heading a span,
-.heading a:is(:hover, :focus-visible) {
-  color: var(--accent);
-}
-
-/* Places the three haircuts side by side */
+/* Places both haircuts side by side */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.65rem, 1.25vw, 1.125rem);
-  reading-flow: grid-rows;
 }
 
-/* Lets the whole photo act as a button */
-.gallery button {
+/* Lets the whole portrait act as a button */
+.grid button {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  scroll-margin-block: 7rem 5rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -65,37 +29,15 @@
   cursor: pointer;
 }
 
-/* Shows which photo or control you reached with Tab */
-.gallery button:focus-visible {
+/* Shows which photo you reached with Tab */
+.grid button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
-}
-
-/* Keeps each portrait upright with room for its label */
-.grid button {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  min-width: 0;
-  overflow: hidden;
-  text-align: left;
-  scroll-margin-block: 7rem 5rem;
 }
 
 /* Fills the frame without stretching the picture */
 .grid img {
   object-fit: cover;
-}
-
-/* Shows the studio across the top on large screens */
-.grid .studio {
-  grid-row: 1;
-  grid-column: 1 / -1;
-  aspect-ratio: 5 / 1;
-}
-
-/* Keeps the neon sign in the wide crop */
-.studio img {
-  object-position: 82% 15%;
 }
 
 /* Darkens the bottom of each photo so the name stays readable */
@@ -111,12 +53,6 @@
   background: linear-gradient(transparent, #090608bf 60%, #090608f5);
   font: 550 clamp(1rem, 2vw, 1.45rem) / 1.25 var(--display);
   overflow-wrap: anywhere;
-}
-
-/* Gives the studio preview a quieter label */
-.studio .caption {
-  color: var(--rose);
-  font: 600 0.875rem / 1.3 var(--font-body), sans-serif;
 }
 
 /* Highlights the arrow in the corner of each photo */
@@ -146,90 +82,9 @@
   }
 }
 
-/* Keeps the page still while a photo is open */
-:global(body):has(.viewer[open]) {
-  overflow: hidden;
-}
-
-/* Centers the full photo and its controls */
-.viewer {
-  width: fit-content;
-  max-width: 94vw;
-  max-height: 96dvh;
-  border: none;
-  padding: 0;
-  background: var(--background);
-  color: var(--text);
-}
-
-/* Dims the page behind the open photo */
-.viewer::backdrop {
-  background: rgb(0 0 0 / 88%);
-}
-
-/* Fits the entire picture between the controls */
-.viewer img {
-  width: auto;
-  max-width: min(94vw, 70rem);
-  max-height: calc(96dvh - 8rem);
-  object-fit: contain;
-}
-
-/* Makes the viewer buttons easy to reach with a thumb */
-.viewer button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-width: 48px;
-  min-height: 48px;
-  margin: 0.375rem 0.5rem;
-  color: var(--rose);
-}
-
-/* Places Close at the top right */
-.viewer > button {
-  margin-left: auto;
-}
-
-/* Makes the arrows and close symbol easy to see */
-.viewer button span {
-  font: 400 1.5rem / 1 sans-serif;
-}
-
-/* Brightens the control you are using */
-.viewer button:is(:hover, :focus-visible) {
-  color: var(--text);
-}
-
-/* Centers the photo name between the arrows */
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-  font: 550 1.125rem / 1.25 var(--display);
-}
-
-/* Fits all four photos into two rows on phones */
+/* Leaves more room for the haircuts on phones */
 @media (max-width: 40rem) {
-  /* Gives each photo half the available space */
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Moves the studio to the fourth spot */
-  .grid .studio {
-    grid-area: auto;
-    aspect-ratio: 3 / 4;
-  }
-
-  /* Keeps the chair and neon sign together */
-  .studio img {
-    object-position: 78% center;
-  }
-
-  /* Leaves more room for the haircut */
+  /* Keeps the label near the bottom of each photo */
   .caption {
     padding-bottom: 0.75rem;
   }
