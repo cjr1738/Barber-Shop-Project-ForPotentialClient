@@ -1,5 +1,5 @@
 import Image from "next/image";
-import studio from "../assets/studio.jpg";
+import studio from "../assets/studio-hero.webp";
 
 export default function Hero() {
   return (
