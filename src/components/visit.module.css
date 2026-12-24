@@ -1,0 +1,109 @@
+/* Lines up Visit with the Services section */
+.visit {
+  width: min(90%, 1120px);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+  scroll-margin-top: 6rem;
+}
+
+/* Matches the Services heading */
+.visit h2 {
+  margin: 0 0 1.5rem;
+  font: 650 clamp(2rem, 4.5vw, 4rem) / 1.15 var(--display);
+}
+
+/* Makes the address easy to read */
+.visit address {
+  color: var(--secondary);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+/* Gives the contact links a soft pink color */
+.visit a {
+  color: var(--rose);
+}
+
+/* Adds space around the hours and status */
+.visit [aria-live] {
+  display: inline-block;
+  margin-block: 1.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+/* Removes the dots from the hours list */
+.visit ul {
+  max-width: 30rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Places each day's hours across from its name */
+.visit li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+/* Highlights today's day and hours */
+.visit li[aria-current="date"] {
+  color: var(--rose);
+  font-weight: 700;
+}
+
+/* Makes directions easy to spot above the map */
+.directions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--rose);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+/* Highlights the directions button when you point to it */
+.directions:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Rounds the map and gives it a darker appearance */
+.visit iframe {
+  display: block;
+  margin-top: 1.25rem;
+  border-radius: 0.75rem;
+  filter: invert(90%) hue-rotate(180deg) contrast(95%);
+}
+
+/* Shows a clear outline when the map receives keyboard focus */
+.visit iframe:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Uses a clearer map treatment in accessibility mode */
+:global(:root:has(#accessibility-toggle[aria-pressed="true"])) .visit iframe {
+  filter: grayscale(100%) contrast(120%);
+}
+
+/* Centers the Visit section on larger screens */
+@media (min-width: 769px) {
+  .visit {
+    text-align: center;
+  }
+
+  /* Centers the hours and map */
+  .visit ul,
+  .visit iframe {
+    margin-inline: auto;
+  }
+}

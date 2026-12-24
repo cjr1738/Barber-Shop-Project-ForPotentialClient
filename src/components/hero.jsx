@@ -1,17 +1,32 @@
-import Image from "next/image";
-import studio from "../assets/studio-hero.webp";
+import { getImageProps } from "next/image";
+import wallpaper from "../assets/studio-hero-mobile.webp";
 
 export default function Hero() {
+  const { props: desktopImage } = getImageProps({
+    src: wallpaper,
+    alt: "",
+    sizes: "100vw",
+    loading: "eager",
+    fetchPriority: "high",
+  });
+  const { props: mobileImage } = getImageProps({
+    src: wallpaper,
+    alt: "",
+    sizes: "100vw",
+  });
+
   return (
     <section className="hero">
-      <Image
-        className="hero-image"
-        src={studio}
-        alt=""
-        sizes="100vw"
-        loading="eager"
-        fetchPriority="high"
-      />
+      <picture className="hero-image">
+        <source
+          media="(max-width: 768px)"
+          srcSet={mobileImage.srcSet}
+          sizes={mobileImage.sizes}
+          width={mobileImage.width}
+          height={mobileImage.height}
+        />
+        <img {...desktopImage} />
+      </picture>
 
       <div className="hero-content">
         <p className="hero-location">Virginia Beach, VA</p>
