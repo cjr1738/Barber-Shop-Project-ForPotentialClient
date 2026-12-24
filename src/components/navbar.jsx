@@ -57,9 +57,30 @@ export default function Navbar() {
         </a>
       </nav>
 
-      <a className="nav-booking" href="https://kuttingtrim.square.site">
-        Book Now <span aria-hidden="true">↗</span>
-      </a>
+      <div className="nav-actions">
+        <a
+          className="nav-instagram"
+          aria-label="@KuttingTrim on Instagram"
+          href="https://www.instagram.com/kuttingtrim/"
+        >
+          <svg
+            aria-hidden="true"
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4.25" />
+            <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a className="nav-booking" href="https://kuttingtrim.square.site">
+          Book Now <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </header>
   );
 }

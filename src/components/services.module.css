@@ -6,66 +6,18 @@
   scroll-margin-top: 6rem;
 }
 
-/* Puts the booking link beside the title when there's room */
+/* Sizes the title and leaves space above the list */
 .heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  margin-bottom: 2rem;
-}
-
-/* Sizes the Services & Pricing title to fit the screen */
-.heading h2 {
-  margin: 0;
+  margin: 0 0 2rem;
   font: 650 clamp(2rem, 4.5vw, 4rem) / 1.15 var(--display);
   letter-spacing: -0.03em;
 }
 
 /* Shows "& Pricing" in soft pink italics */
-.heading h2 span {
+.heading span {
   color: var(--rose);
   font-weight: 500;
   font-style: italic;
-}
-
-/* Adds a pink underline and makes the booking link easy to tap */
-.heading a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  color: var(--text);
-  font-weight: 500;
-  text-underline-offset: 0.4em;
-  text-decoration-color: var(--accent);
-  scroll-margin-top: 7rem;
-}
-
-/* Keeps the arrow pink and turns the link pink on hover or Tab */
-.heading a span,
-.heading a:hover,
-.heading a:focus-visible {
-  color: var(--accent);
-}
-
-/* Animates the booking link only when Reduce Motion is off */
-@media (prefers-reduced-motion: no-preference) {
-  /* Lets the link change color smoothly */
-  .heading a {
-    transition: color 250ms ease;
-  }
-
-  /* Lets the booking arrow move smoothly */
-  .heading a span {
-    transition: transform 250ms ease;
-  }
-
-  /* Nudges the arrow up and right when you use the link */
-  .heading a:is(:hover, :focus-visible, :active) span {
-    transform: translate(3px, -3px);
-  }
 }
 
 /* Removes the bullet points and adds space below the list */

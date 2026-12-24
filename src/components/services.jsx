@@ -1,4 +1,5 @@
 import { services } from "../data/services";
+import Products from "./products";
 import Accordion from "./accordion";
 import styles from "./services.module.css";
 
@@ -26,16 +27,17 @@ export default function Services() {
     content: <ServiceList items={items} />,
   }));
 
+  categories.push({
+    value: "products",
+    trigger: "Products",
+    content: <Products />,
+  });
+
   return (
     <section id="services" aria-labelledby="services-heading" className={styles.services}>
-      <div className={styles.heading}>
-        <h2 id="services-heading">
-          Services <span>&amp; Pricing</span>
-        </h2>
-        <a href="https://kuttingtrim.square.site">
-          Book with Damonte <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <h2 id="services-heading" className={styles.heading}>
+        Services <span>&amp; Pricing</span>
+      </h2>
       <Accordion items={categories} />
     </section>
   );
