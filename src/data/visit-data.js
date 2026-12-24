@@ -2,7 +2,7 @@
 export const hours = [
   { day: "Sunday", open: 600, close: 960, label: "10:00 AM – 4:00 PM" },
   { day: "Monday", open: 720, close: 1020, label: "12:00 PM – 5:00 PM" },
-  { day: "Tuesday", open: 600, close: 1080, label: "10:00 AM – 6:00 PM" },
+  { day: "Tuesday", open: 720, close: 1080, label: "12:00 PM – 6:00 PM" },
   { day: "Wednesday", open: null, close: null, label: "Closed" },
   { day: "Thursday", open: 600, close: 1080, label: "10:00 AM – 6:00 PM" },
   { day: "Friday", open: 600, close: 1080, label: "10:00 AM – 6:00 PM" },

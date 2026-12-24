@@ -342,7 +342,7 @@
   /* Keeps the first service clear of the button when the page opens */
   .hero {
     flex-direction: column;
-    min-height: calc(100svh - 6.5rem);
+    min-height: 0;
     padding: 0;
   }
 
