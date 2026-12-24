@@ -45,15 +45,38 @@
   color: var(--rose);
 }
 
-/* Shows which control you reached with Tab */
-.viewer button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+/* Underlines the arrow you reach with Tab */
+.controls button:focus-visible {
+  outline: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
 }
 
-/* Places Close at the top right */
+/* Keeps Close and its X light until you hover */
 .viewer > button {
   margin-left: auto;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Only devices with a pointer get the hover color */
+@media (hover: hover) {
+  /* Turns both Close and the X pink */
+  .viewer > button:hover {
+    color: var(--rose);
+  }
+}
+
+/* Makes Close bolder for keyboard users without moving the X */
+.viewer > button:focus-visible {
+  outline: none;
+  text-shadow: 0.5px 0 currentColor, -0.5px 0 currentColor;
+}
+
+/* Underlines Close only when accessibility mode is on */
+:global(:root:has(#accessibility-toggle[aria-pressed="true"])) .viewer > button:focus {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
 }
 
 /* Makes the arrows and close symbol easy to see */
@@ -61,8 +84,8 @@
   font: 400 1.5rem / 1 sans-serif;
 }
 
-/* Brightens the control you are using */
-.viewer button:is(:hover, :focus-visible) {
+/* Brightens the arrow you are using */
+.controls button:is(:hover, :focus-visible) {
   color: var(--text);
 }
 

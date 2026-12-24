@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: clamp(5rem, 24vw, 10rem) minmax(0, 1fr);
   gap: clamp(0.85rem, 3vw, 2rem);
-  align-items: center;
+  align-items: start;
   padding: 1.25rem 0;
   border-top: 1px solid var(--divider);
 }
@@ -25,7 +25,7 @@
 /* Lines up each price with its product name */
 .priceRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
   gap: 0.65rem;
   overflow-wrap: anywhere;
@@ -36,10 +36,13 @@
 
 /* Matches the color and spacing of the service prices */
 .price {
+  display: flex;
+  justify-content: flex-end;
   color: var(--service-price);
   font-size: clamp(1.1rem, 2vw, 1.375rem);
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 /* Styles the product names like the service names */
@@ -90,15 +93,24 @@
   background: rgb(14 13 13 / 85%);
 }
 
-/* Highlights the photo when you hover or use Tab */
-.products button:is(:hover, :focus-visible) {
-  border-color: var(--rose);
+/* Keeps the pink edge from sticking after a tap */
+@media (hover: hover) {
+  /* Highlights the photo under the pointer */
+  .products button:hover {
+    border-color: var(--rose);
+  }
 }
 
-/* Keeps the focus outline inside the accordion */
+/* Lets the magnifying glass show keyboard focus instead of a box */
 .products button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: -4px;
+  outline: none;
+}
+
+/* Makes the magnifying glass stand out when you Tab to a photo */
+.products button:focus-visible svg {
+  background: var(--text);
+  color: var(--background);
+  box-shadow: 0 0 0 2px var(--background);
 }
 
 /* Lines up the photos with the names on small screens */
@@ -114,7 +126,7 @@
 @media (max-width: 32rem) {
   /* Centers the name beside the photo */
   .products li {
-    align-items: center;
+    align-items: start;
     row-gap: 0.65rem;
   }
 
@@ -131,5 +143,23 @@
   /* Spans the space under both the photo and name */
   .products p {
     grid-column: 1 / -1;
+  }
+}
+
+/* Keeps Close in the same spot for every 4:3 product photo */
+.products + dialog {
+  width: min(94vw, 1080px, max(24rem, calc((96dvh - 10rem) * 4 / 3)));
+}
+
+/* Fills the viewer even when the browser loads a small preview first */
+.products + dialog img {
+  width: 100%;
+}
+
+/* Leaves room for the longest name on narrow phones */
+@media (max-width: 22rem) {
+  /* Keeps the viewer still when a name takes three lines */
+  .products + dialog > div {
+    min-height: 3.75em;
   }
 }
