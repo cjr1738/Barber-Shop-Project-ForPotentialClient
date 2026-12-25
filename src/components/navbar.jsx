@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import logo from "../assets/kuttingtrim.png";
-
+import ArrowUpRight from "./arrow-up-right";
 export default function Navbar() {
   // State for controlling the mobile menu (keeps the menu closed until clicked)
   const [menuOpen, setMenuOpen] = useState(false);
@@ -78,8 +78,9 @@ export default function Navbar() {
             <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none" />
           </svg>
         </a>
-        <a className="nav-booking" href="https://kuttingtrim.square.site">
-          Book Now <span aria-hidden="true">↗</span>
+        <a className="nav-booking action-link" href="https://kuttingtrim.square.site">
+          Book Now 
+          <ArrowUpRight />
         </a>
       </div>
     </header>

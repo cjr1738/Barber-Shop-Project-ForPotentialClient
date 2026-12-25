@@ -62,3 +62,6 @@ export default function Gallery() {
     </section>
   );
 }
+
+
+// Not in use as of now - INACTIVE CODE
