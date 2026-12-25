@@ -87,46 +87,52 @@
   font-size: 1rem;
   font-weight: 500;
 
+  }
+
+/* Gives both buttons a soft pink border and smooth color changes */
+.action-link {
+  border-color: var(--rose);
   transition:
     border-color 0.25s ease,
     color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-/* Makes Book Now glow pink when you hover or Tab to it */
-.nav-booking:hover,
-.nav-booking:focus-visible {
+/* Makes both arrows light pink and lets them move smoothly */
+.action-link span {
+  color: var(--rose);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Makes both buttons glow pink when hovered, pressed or reached by keyboard */
+a.action-link:is(:hover, :focus-visible, :active) {
   border-color: var(--accent);
   color: var(--accent);
   box-shadow: 0 0 12px rgba(255, 45, 170, 0.3);
 }
 
-/* Lets the Book Now arrow move smoothly */
-.nav-booking span {
-  transition: transform 0.25s ease;
+/* Matches the arrow color with the glowing button */
+.action-link:is(:hover, :focus-visible, :active) span {
+  color: var(--accent);
 }
 
-/* Moves the arrow up and right when you hover or Tab to Book Now */
-.nav-booking:hover span,
-.nav-booking:focus-visible span {
-  transform: translate(3px, -3px);
+/* Only moves the arrows when the device allows motion */
+@media (prefers-reduced-motion: no-preference) {
+  .action-link:is(:hover, :focus-visible, :active) span {
+    transform: translate(3px, -3px);
+  }
 }
 
-/* Respects the device's Reduce Motion setting in the top bar */
+/* Respects the device's Reduce Motion setting */
 @media (prefers-reduced-motion: reduce) {
-  /* Makes the colors and logo glow change instantly */
   .navbar img,
   .nav-instagram,
   .navbar nav a,
-  .nav-booking,
-  .nav-booking span {
+  .action-link,
+  .action-link span {
     transition: none;
-  }
-
-  /* Keeps the Book Now arrow still */
-  .nav-booking:hover span,
-  .nav-booking:focus-visible span {
-    transform: none;
   }
 }
 

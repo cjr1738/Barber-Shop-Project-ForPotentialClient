@@ -133,9 +133,9 @@ html {
 
   /* Keeps the booking buttons and arrows still when you hover */
   .hero-booking,
-  .nav-booking span {
-    transform: none;
-  }
+  .action-link span {
+  transform: none;
+}
 
   /* Keeps the top bar solid so the photo can't show through */
   .navbar {

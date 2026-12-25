@@ -78,7 +78,7 @@ export default function Navbar() {
             <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none" />
           </svg>
         </a>
-        <a className="nav-booking" href="https://kuttingtrim.square.site">
+        <a className="nav-booking action-link" href="https://kuttingtrim.square.site">
           Book Now 
           <ArrowUpRight />
         </a>

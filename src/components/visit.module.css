@@ -97,10 +97,9 @@
   text-decoration: none;
 }
 
-/* Highlights the directions button when you point to it */
-.directions:hover {
-  border-color: var(--accent);
-  color: var(--text);
+/* Keeps the directions text white until the button is clicked */
+.visit .directions {
+  color: white;
 }
 
 /* Rounds the map and gives it a darker appearance */
