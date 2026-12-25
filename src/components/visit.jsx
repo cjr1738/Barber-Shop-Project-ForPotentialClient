@@ -1,6 +1,6 @@
 import OpeningStatus from "./opening-status";
 import styles from "./visit.module.css";
-
+import ArrowUpRight from "./arrow-up-right";
 export default function Visit() {
   return (
     <section id="visit" aria-labelledby="visit-heading" className={styles.visit}>
@@ -29,7 +29,8 @@ export default function Visit() {
         aria-label="Get Directions to Kuttingtrim in Google Maps"
         href="https://www.google.com/maps/dir/?api=1&destination=36.8483517%2C-76.018457"
       >
-        Get Directions <span aria-hidden="true">↗</span>
+        Get Directions 
+        <ArrowUpRight />
       </a>
 
       <a className="skip-link" href="#after-map">Skip interactive map</a>

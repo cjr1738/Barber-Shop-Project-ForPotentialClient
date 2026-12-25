@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import wallpaper from "../assets/studio-hero-mobile.webp";
-
+import ArrowUpRight from "./arrow-up-right";
 export default function Hero() {
   const { props: desktopImage } = getImageProps({
     src: wallpaper,
@@ -41,7 +41,7 @@ export default function Hero() {
 
         <a className="hero-booking" href="https://kuttingtrim.square.site">
           Book with Damonte
-          <span aria-hidden="true">↗</span>
+          <ArrowUpRight />
         </a>
       </div>
     </section>
