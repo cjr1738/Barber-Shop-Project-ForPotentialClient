@@ -13,12 +13,14 @@ export const hours = [
 export function isHoliday(year, month, day) {
   const firstOfNovember = new Date(Date.UTC(year, 10, 1)).getUTCDay();
 
-  // Thanksgiving is the fourth Thursday in November.
+  // Thanksgiving = fourth Thursday in November.
   const thanksgiving = 22 + ((4 - firstOfNovember + 7) % 7);
 
   return (
     (month === 1 && day === 1) ||
+    (month === 7 && day === 4) ||
     (month === 11 && day === thanksgiving) ||
+    (month === 12 && day === 24) ||
     (month === 12 && day === 25)
   );
 }

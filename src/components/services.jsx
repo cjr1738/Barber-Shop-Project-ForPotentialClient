@@ -5,7 +5,7 @@ import styles from "./services.module.css";
 
 function ServiceList({ items }) {
   return (
-    <ul className={styles.list}>
+    <ul role="list" className={styles.list}>
       {items.map(({ id, name, description, price, duration }) => (
         <li key={id}>
           <strong className={styles.name}>{name}</strong>

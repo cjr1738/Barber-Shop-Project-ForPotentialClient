@@ -45,7 +45,10 @@ export default function PhotoViewer({ label, photos, index, onChange }) {
         <button type="button" aria-label="Previous photo" onClick={() => changePhoto(-1)}>
           <span aria-hidden="true">←</span>
         </button>
-        <span aria-live="polite" aria-atomic="true">{current.title}</span>
+        <span aria-live="polite" aria-atomic="true">
+          {current.title}
+          <span className="sr-only">, photo {index + 1} of {photos.length}</span>
+        </span>
         <button type="button" aria-label="Next photo" onClick={() => changePhoto(1)}>
           <span aria-hidden="true">→</span>
         </button>

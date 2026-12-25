@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { hours, isHoliday } from "../data/visit-data";
 
+const holidayLabel = "Closed for holiday";
+const mondayFirst = [...hours.slice(1), hours[0]];
+
 // Reads the current date and time in Virginia Beach.
 function getVirginiaBeachTime() {
   const formatter = new Intl.DateTimeFormat("en-US", {
@@ -38,15 +41,28 @@ function formatTime(minutes) {
   return `${twelveHour}:${String(minute).padStart(2, "0")} ${period}`;
 }
 
+// Checks every date in the Virginia Beach week, starting on Monday.
+function getWeekHours(now) {
+  const today = new Date(Date.UTC(now.year, now.month - 1, now.day));
+  const daysSinceMonday = (today.getUTCDay() + 6) % 7;
+
+  return mondayFirst.map(({ day, label }, index) => {
+    const date = new Date(Date.UTC(now.year, now.month - 1, now.day - daysSinceMonday + index));
+    const holiday = isHoliday(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+
+    return { day, label: holiday ? holidayLabel : label };
+  });
+}
+
 // Finds today's status or the next opening day.
 function getStatus(now) {
   const today = new Date(Date.UTC(now.year, now.month - 1, now.day));
   const todayIndex = today.getUTCDay();
   const todayHours = hours[todayIndex];
 
-  const openToday =
-    todayHours.open !== null &&
-    !isHoliday(now.year, now.month, now.day);
+  const holiday = isHoliday(now.year, now.month, now.day);
+  const closedLabel = holiday ? holidayLabel : "Closed";
+  const openToday = todayHours.open !== null && !holiday;
 
   if (
     openToday &&
@@ -78,14 +94,14 @@ function getStatus(now) {
     return {
       day: todayHours.day,
       open: false,
-      message: `Closed · Opens ${openingDay} at ${formatTime(nextHours.open)}`,
+      message: `${closedLabel} · Opens ${openingDay} at ${formatTime(nextHours.open)}`,
     };
   }
 
   return {
     day: todayHours.day,
     open: false,
-    message: "Closed",
+    message: closedLabel,
   };
 }
 
@@ -94,7 +110,8 @@ export default function OpeningStatus() {
 
   useEffect(() => {
     function updateStatus() {
-      setStatus(getStatus(getVirginiaBeachTime()));
+      const now = getVirginiaBeachTime();
+      setStatus({ ...getStatus(now), week: getWeekHours(now) });
     }
 
     updateStatus();
@@ -105,14 +122,14 @@ export default function OpeningStatus() {
 
   return (
     <div>
-      <p aria-live="polite">
+      <p role="status" aria-live="polite" aria-atomic="true">
         {status ? status.message : "Checking current hours…"}
       </p>
 
-      <ul aria-label="Business hours">
-        {[...hours.slice(1), hours[0]].map(({ day, label }) => (
+      <ul role="list" aria-label="This week’s business hours, Eastern time">
+        {(status?.week ?? mondayFirst).map(({ day, label }) => (
           <li key={day} aria-current={status?.day === day ? "date" : undefined}>
-            <span>{day}</span>
+            <span>{day}{status?.day === day && " (Today)"}</span>
             <span>{label}</span>
           </li>
         ))}

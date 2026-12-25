@@ -18,8 +18,17 @@ export default function Navbar() {
   }
 
   return (
-    <header className="navbar" onKeyDown={handleKeyDown}>
-      <a href="#home">
+    <header
+      className="navbar"
+      onKeyDown={handleKeyDown}
+      onBlur={(event) => {
+        // Keep the menu from hiding the page when Tab leaves the header.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setMenuOpen(false);
+        }
+      }}
+    >
+      <a href="#home" onClick={() => setMenuOpen(false)}>
         <Image
           src={logo}
           alt="Kuttingtrim home"
@@ -42,14 +51,6 @@ export default function Navbar() {
       <nav id="main-navigation" aria-label="Main navigation">
         <a href="#services" onClick={() => setMenuOpen(false)}>
           Services
-        </a>
-
-        <a href="#work" onClick={() => setMenuOpen(false)}>
-          Work
-        </a>
-
-        <a href="#about" onClick={() => setMenuOpen(false)}>
-          About
         </a>
 
         <a href="#visit" onClick={() => setMenuOpen(false)}>

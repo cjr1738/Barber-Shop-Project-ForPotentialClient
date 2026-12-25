@@ -9,7 +9,7 @@ export default function Home() {
     <>
       <Navbar />
 
-      <main id="home">
+      <main id="home" tabIndex={-1}>
         <Hero />
         <Services />
         <Visit />

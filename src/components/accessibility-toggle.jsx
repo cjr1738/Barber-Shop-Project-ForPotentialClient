@@ -58,7 +58,8 @@ export default function AccessibilityToggle() {
         <path d="M3.6 7.2Q12 10 20.4 7.2a1.2 1.2 0 0 1 .8 2.3L15 11.1q-1 .3-.8 1.5l.3 2.1 2.3 6a1.3 1.3 0 0 1-2.4 1l-2.4-5.4-2.4 5.4a1.3 1.3 0 0 1-2.4-1l2.3-6 .3-2.1q.2-1.2-.8-1.5L2.8 9.5a1.2 1.2 0 0 1 .8-2.3Z" />
       </svg>
       <span id="accessibility-description" hidden>
-        Larger text, higher contrast, underlined links, clearer keyboard focus and no motion.
+        Larger text, stronger contrast, a full-color map, underlined links
+        and reduced motion on this page.
       </span>
     </button>
   );
