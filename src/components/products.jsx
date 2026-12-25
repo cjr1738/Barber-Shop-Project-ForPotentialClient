@@ -11,7 +11,7 @@ export default function Products() {
 
   return (
     <>
-      <ul className={styles.products} aria-label="L3VEL3 products">
+      <ul role="list" className={styles.products} aria-label="L3VEL3 products">
         {products.map(({ title, price, maxPrice, description, src, alt }, i) => (
           <li key={title}>
             <button

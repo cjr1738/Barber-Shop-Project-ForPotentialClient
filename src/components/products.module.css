@@ -101,9 +101,10 @@
   }
 }
 
-/* Lets the magnifying glass show keyboard focus instead of a box */
+/* Keeps the keyboard outline inside the photo edges */
 .products button:focus-visible {
-  outline: none;
+  outline: 3px solid var(--accent);
+  outline-offset: -5px;
 }
 
 /* Makes the magnifying glass stand out when you Tab to a photo */
@@ -143,6 +144,19 @@
   /* Spans the space under both the photo and name */
   .products p {
     grid-column: 1 / -1;
+  }
+}
+
+/* Gives long names and price ranges room on small screens */
+@media (max-width: 26rem) {
+  .priceRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  /* Lines up the price under the name */
+  .price {
+    justify-content: flex-start;
   }
 }
 

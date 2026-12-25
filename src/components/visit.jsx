@@ -7,7 +7,9 @@ export default function Visit() {
       <h2 id="visit-heading">Location & Hours</h2>
 
       <address>
-        550 First Colonial Rd. #23C My Salon Suites #112
+        550 First Colonial Rd. #23C
+        <br />
+        My Salon Suites, Suite 112
         <br />
         Virginia Beach, VA 23451
       </address>
@@ -24,19 +26,21 @@ export default function Visit() {
 
       <a
         className={styles.directions}
+        aria-label="Get Directions to Kuttingtrim in Google Maps"
         href="https://www.google.com/maps/dir/?api=1&destination=36.8483517%2C-76.018457"
       >
         Get Directions <span aria-hidden="true">↗</span>
       </a>
 
+      <a className="skip-link" href="#after-map">Skip interactive map</a>
       <iframe
         title="Map showing Kuttingtrim at 550 First Colonial Rd, Virginia Beach, VA"
         src="https://maps.google.com/maps?q=36.8483517%2C-76.018457&z=17&output=embed"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
-        style={{ width: "100%", maxWidth: "600px", height: "350px", border: 0 }}
       />
+      <a id="after-map" className="skip-link" href="#home">Back to top</a>
     </section>
   );
 }

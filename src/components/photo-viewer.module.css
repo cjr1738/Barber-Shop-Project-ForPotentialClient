@@ -45,11 +45,10 @@
   color: var(--rose);
 }
 
-/* Underlines the arrow you reach with Tab */
-.controls button:focus-visible {
-  outline: none;
-  text-decoration: underline 2px;
-  text-underline-offset: 0.2em;
+/* Shows which photo control the keyboard will activate */
+.viewer button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Keeps Close and its X light until you hover */
@@ -67,14 +66,8 @@
   }
 }
 
-/* Makes Close bolder for keyboard users without moving the X */
-.viewer > button:focus-visible {
-  outline: none;
-  text-shadow: 0.5px 0 currentColor, -0.5px 0 currentColor;
-}
-
 /* Underlines Close only when accessibility mode is on */
-:global(:root:has(#accessibility-toggle[aria-pressed="true"])) .viewer > button:focus {
+:global(:root:has(#accessibility-toggle[aria-pressed="true"])) .viewer > button:focus-visible {
   text-decoration: underline 2px;
   text-underline-offset: 0.2em;
 }

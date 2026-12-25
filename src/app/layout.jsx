@@ -28,6 +28,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${dmSans.variable} ${playfair.variable}`}>
       <body>
+        <a className="skip-link" href="#home">Skip to main content</a>
         <AccessibilityToggle />
         {children}
       </body>

@@ -4,6 +4,7 @@
   margin-inline: auto;
   padding-block: clamp(2.5rem, 5vw, 5rem);
   scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
 }
 
 /* Matches the Services heading */
@@ -24,14 +25,39 @@
   color: var(--rose);
 }
 
+/* Makes the phone and email easier to tap */
+.visit p {
+  margin: 0;
+}
+
+/* Leaves room around each contact link */
+.visit p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  text-underline-offset: 0.2em;
+}
+
 /* Adds space around the hours and status */
 .visit [aria-live] {
   display: inline-block;
   margin-block: 1.5rem;
   padding: 0.65rem 1rem;
   border: 1px solid var(--rose);
-  border-radius: 999px;
+  border-radius: 1.5rem;
+  text-wrap: balance;
   color: var(--text);
+}
+
+/* Keeps the status bubble compact and conforms to the text on ya phone */
+@media (max-width: 768px) {
+  .visit [aria-live] {
+    max-width: min(100%, 14.5em);
+    line-height: 1.6;
+    padding: 0.5em 0.9em;
+    text-align: center;
+  }
 }
 
 /* Removes the dots from the hours list */
@@ -46,7 +72,8 @@
 .visit li {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
   padding-block: 0.75rem;
   border-bottom: 1px solid var(--divider);
 }
@@ -79,20 +106,32 @@
 /* Rounds the map and gives it a darker appearance */
 .visit iframe {
   display: block;
+  width: min(100%, 600px);
+  height: 350px;
+  border: 0;
   margin-top: 1.25rem;
   border-radius: 0.75rem;
   filter: invert(90%) hue-rotate(180deg) contrast(95%);
 }
 
 /* Shows a clear outline when the map receives keyboard focus */
-.visit iframe:focus-visible {
+.visit iframe:focus {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
-/* Uses a clearer map treatment in accessibility mode */
+/* Keeps the map in color and deepens the contrast */
 :global(:root:has(#accessibility-toggle[aria-pressed="true"])) .visit iframe {
-  filter: grayscale(100%) contrast(120%);
+  filter: brightness(93%) contrast(116%);
+  border: 2px solid var(--text);
+}
+
+/* Lets the system choose the colors around the map */
+@media (forced-colors: active) {
+  .visit iframe {
+    filter: none !important;
+    border: 2px solid CanvasText;
+  }
 }
 
 /* Centers the Visit section on larger screens */
