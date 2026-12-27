@@ -65,3 +65,25 @@ export const products = [
       "Level 3 hold adds lift at the roots and gives hair a fuller, matte finish.",
   },
 ];
+
+// Square lists broad product choices rather than every item shown above.
+export const productBookingOptions = [
+  {
+    name: "Skin products",
+    price: 12,
+    bookingUrl:
+      "https://book.squareup.com/appointments/419be42d-9db3-4fce-bfd1-a9fa8be9bf1b/location/6C89VANK938CS/services/YZ47J7ILAZ3C56LH3H2A4ZX6",
+  },
+  {
+    name: "Hair products",
+    price: 12,
+    bookingUrl:
+      "https://book.squareup.com/appointments/419be42d-9db3-4fce-bfd1-a9fa8be9bf1b/location/6C89VANK938CS/services/M2XTQRV7G6LKYTGBTTR34I22",
+  },
+  {
+    name: "Beard oil",
+    price: 16,
+    bookingUrl:
+      "https://book.squareup.com/appointments/419be42d-9db3-4fce-bfd1-a9fa8be9bf1b/location/6C89VANK938CS/services/FLZNXNEIZIIDMBEW6BV6MYM7",
+  },
+];
