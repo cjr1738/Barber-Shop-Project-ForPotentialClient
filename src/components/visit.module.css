@@ -50,10 +50,11 @@
   color: var(--text);
 }
 
-/* Keeps the status bubble compact and conforms to the text on ya phone */
+/* Keeps short status on one line and wraps longer status on phones */
 @media (max-width: 768px) {
   .visit [aria-live] {
-    max-width: min(100%, 14.5em);
+    width: max-content;
+    max-width: 100%;
     line-height: 1.6;
     padding: 0.5em 0.9em;
     text-align: center;
