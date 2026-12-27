@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { products } from "../data/products";
+import { products, productBookingOptions } from "../data/products";
 import PhotoViewer from "./photo-viewer";
 import styles from "./products.module.css";
 
@@ -11,6 +11,19 @@ export default function Products() {
 
   return (
     <>
+      <div className={styles.bookingOptions}>
+        <h4>Book these products on Square with your appointment</h4>
+        <p>Add the respective item to your booking and ask Damonte about specific items after purchase.</p>
+        <ul role="list">
+          {productBookingOptions.map(({ name, price, bookingUrl }) => (
+            <li key={name}>
+              <a className="action-link" href={bookingUrl}>
+                {name} · ${price}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <ul role="list" className={styles.products} aria-label="L3VEL3 products">
         {products.map(({ title, price, maxPrice, description, src, alt }, i) => (
           <li key={title}>
