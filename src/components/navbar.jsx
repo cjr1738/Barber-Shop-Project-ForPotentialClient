@@ -23,7 +23,10 @@ export default function Navbar() {
       onKeyDown={handleKeyDown}
       onBlur={(event) => {
         // Keep the menu from hiding the page when Tab leaves the header.
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
           setMenuOpen(false);
         }
       }}
@@ -53,6 +56,10 @@ export default function Navbar() {
           Services
         </a>
 
+        <a href="#about" onClick={() => setMenuOpen(false)}>
+          About
+        </a>
+        
         <a href="#visit" onClick={() => setMenuOpen(false)}>
           Visit
         </a>
@@ -75,11 +82,20 @@ export default function Navbar() {
           >
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4.25" />
-            <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none" />
+            <circle
+              cx="17.5"
+              cy="6.5"
+              r="1.15"
+              fill="currentColor"
+              stroke="none"
+            />
           </svg>
         </a>
-        <a className="nav-booking action-link" href="https://kuttingtrim.square.site">
-          Book Now 
+        <a
+          className="nav-booking action-link"
+          href="https://kuttingtrim.square.site"
+        >
+          Book Now
           <ArrowUpRight />
         </a>
       </div>
