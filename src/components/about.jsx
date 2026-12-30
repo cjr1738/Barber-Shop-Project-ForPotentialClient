@@ -1,5 +1,5 @@
 import Image from "next/image";
-import signature from "../assets/kuttingtrim.png";
+import signature from "../assets/kuttingtrim-neon.svg";
 import damonte from "../assets/damonte.png";
 import styles from "./about.module.css";
 
