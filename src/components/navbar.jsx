@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import logo from "../assets/kuttingtrim.png";
+import logo from "../assets/kuttingtrim-neon.svg";
 import ArrowUpRight from "./arrow-up-right";
 export default function Navbar() {
   // State for controlling the mobile menu (keeps the menu closed until clicked)
@@ -59,7 +59,7 @@ export default function Navbar() {
         <a href="#about" onClick={() => setMenuOpen(false)}>
           About
         </a>
-        
+
         <a href="#visit" onClick={() => setMenuOpen(false)}>
           Visit
         </a>
