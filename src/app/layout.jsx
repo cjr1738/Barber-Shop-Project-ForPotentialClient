@@ -19,6 +19,11 @@ const playfair = localFont({
 });
 
 export const metadata = {
+  // Use one tab icon throughout the site.
+  icons: {
+    icon: { url: "/kuttingtrim-k.png", type: "image/png", sizes: "96x96" },
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
   title: "Kuttingtrim | Private Barber Studio in Virginia Beach, VA",
   description:
     "Book an appointment with Damonte at Kuttingtrim, a private barber studio in Virginia Beach, VA. Specializing in fades, traditional haircuts and beard grooming since 2005.",
